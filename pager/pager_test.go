@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 func TestGetTrialPagers(t *testing.T) {
@@ -63,7 +63,7 @@ func TestGetTrialPagers(t *testing.T) {
 			pagers := getTrialPagers(tc.envVarNames)
 			expPagers := tc.expPagers
 			expPagers = append(expPagers, dfltPagers...)
-			testhelper.DiffStringSlice(t,
+			testhelper.DiffSliceString(t,
 				tc.IDStr(), "trial pagers list",
 				pagers, expPagers)
 
